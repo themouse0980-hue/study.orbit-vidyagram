@@ -267,4 +267,63 @@ body{
 
   <div class="wa-icon-circle">
    <svg viewBox="0 0 32 32" aria-hidden="true">
-    <path d="M16 3C8.82 3 3 8.82 3 16c0 2.3.6 4.54 1.74 6.52L3.1 28.9l6.56-1.62A12.92 12.92 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.8c-2.02 0-4-.54-5.73-1.56l-.41-.24-3.89.96.98-3.79-.27-.43A10.75 10.75 0 0 1 5.2 16c0-5.96 4.84-10.8 10.8-10.8S26.8 10.04 26.8 16 21.96 26.8 16 26.8zm5.92-8.08c-.32-.16-1.92-.95-2.22-1.06-.3-.11-.52-.16-.74.16-.22.32-.85 1.06-1.04 1.28-.19.22-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.86-1.6-1.92-1.79-2.24-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.22-.32.32-.54.11-.22.05-.41-.03-.57-.08-.16-.74-1.79-1.02-2.45-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.57.08-.87.41-.3.32-1.14 1.12-1.14 2.73s1.17 3.17 1.33 3.39c.16.22 2.3 3.51 5.57 4.92.78.34 1.39.54 1.86.69.7
+    <path d="M16 3C8.82 3 3 8.82 3 16c0 2.3.6 4.54 1.74 6.52L3.1 28.9l6.56-1.62A12.92 12.92 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.8c-2.02 0-4-.54-5.73-1.56l-.41-.24-3.89.96.98-3.79-.27-.43A10.75 10.75 0 0 1 5.2 16c0-5.96 4.84-10.8 10.8-10.8S26.8 10.04 26.8 16 21.96 26.8 16 26.8zm5.92-8.08c-.32-.16-1.92-.95-2.22-1.06-.3-.11-.52-.16-.74.16-.22.32-.85 1.06-1.04 1.28-.19.22-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.86-1.6-1.92-1.79-2.24-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.22-.32.32-.54.11-.22.05-.41-.03-.57-.08-.16-.74-1.79-1.02-2.45-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.57.08-.87.41-.3.32-1.14 1.12-1.14 2.73s1.17 3.17 1.33 3.39c.16.22 2.3 3.51 5.57 4.92.78.34 1.39.54 1.86.69.78.25 1.49.21 2.05.13.63-.09 1.92-.78 2.19-1.54.27-.75.27-1.4.19-1.54-.08-.14-.3-.22-.62-.38z"/>
+   </svg>
+  </div>
+
+  <h2 id="waModalTitle">Join our WhatsApp Channel</h2>
+  <p>Get new lectures, notes and important updates here first.</p>
+
+  <a class="wa-join-btn" href="https://whatsapp.com/channel/0029VbDI1imKbYMSc9eV143w" target="_blank" rel="noopener" onclick="continueToTargetAfterDelay()">
+   Join Channel
+  </a>
+
+  <button class="wa-later-btn" type="button" onclick="continueToTarget()">Maybe later</button>
+ </div>
+</div>
+
+<script>
+const TARGET_URL = "https://streamhope.cc.cd/exampur/";
+
+function openWhatsAppPopup() {
+ document.getElementById("waBackdrop").classList.add("show");
+}
+
+function continueToTarget() {
+ document.getElementById("waBackdrop").classList.remove("show");
+ window.location.replace(TARGET_URL);
+}
+
+function continueToTargetAfterDelay() {
+ setTimeout(() => {
+  window.location.href = TARGET_URL;
+ }, 350);
+}
+
+function handleTapToStart() {
+ document.getElementById("tapStartBtn").classList.add("hidden");
+ document.getElementById("gateTagline").classList.add("show");
+ document.getElementById("preparingWrap").classList.add("show");
+
+ const bar = document.getElementById("progBar");
+ const status = document.getElementById("prepStatus");
+
+ setTimeout(() => { bar.style.width = "50%"; }, 80);
+ setTimeout(() => {
+  status.textContent = "Workspace taiyaar ho raha hai...";
+  bar.style.width = "100%";
+ }, 500);
+ setTimeout(() => {
+  openWhatsAppPopup();
+ }, 950);
+}
+
+window.addEventListener("load", () => {
+ setTimeout(() => {
+  document.getElementById("loaderBox").style.display = "none";
+  document.getElementById("gateContent").classList.add("show");
+ }, 550);
+});
+</script>
+</body>
+</html>
